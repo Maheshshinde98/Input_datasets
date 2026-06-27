@@ -1,0 +1,143 @@
+{
+    "tables": {
+        "atom": {
+            "columns": {
+                "nb_rows_in_bond": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "atom_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "nb_rows_in_gmember": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "type": {
+                    "sdtype": "categorical"
+                },
+                "molecule_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "atom_id"
+        },
+        "bond": {
+            "columns": {
+                "atom_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "atom_id_atom_id2": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "type": {
+                    "sdtype": "categorical"
+                },
+                "atom_id2": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "atom_id_atom_id2"
+        },
+        "gmember": {
+            "columns": {
+                "atom_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "atom_id_group_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "group_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "atom_id_group_id"
+        },
+        "group": {
+            "columns": {
+                "nb_rows_in_gmember": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "type": {
+                    "sdtype": "categorical"
+                },
+                "group_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "group_id"
+        },
+        "molecule": {
+            "columns": {
+                "activity": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "nb_rows_in_atom": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "mweight": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "logp": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "molecule_id": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "molecule_id"
+        }
+    },
+    "relationships": [
+        {
+            "parent_table_name": "molecule",
+            "parent_primary_key": "molecule_id",
+            "child_table_name": "atom",
+            "child_foreign_key": "molecule_id"
+        },
+        {
+            "parent_table_name": "atom",
+            "parent_primary_key": "atom_id",
+            "child_table_name": "bond",
+            "child_foreign_key": "atom_id"
+        },
+        {
+            "parent_table_name": "atom",
+            "parent_primary_key": "atom_id",
+            "child_table_name": "bond",
+            "child_foreign_key": "atom_id2"
+        },
+        {
+            "parent_table_name": "atom",
+            "parent_primary_key": "atom_id",
+            "child_table_name": "gmember",
+            "child_foreign_key": "atom_id"
+        },
+        {
+            "parent_table_name": "group",
+            "parent_primary_key": "group_id",
+            "child_table_name": "gmember",
+            "child_foreign_key": "group_id"
+        }
+    ],
+    "METADATA_SPEC_VERSION": "MULTI_TABLE_V1"
+}

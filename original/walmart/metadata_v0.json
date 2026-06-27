@@ -1,0 +1,90 @@
+{
+  "tables": {
+    "depts": {
+      "fields": {
+        "Date": {
+          "type": "datetime",
+          "format": "%Y-%m-%d"
+        },
+        "Dept": {
+          "type": "categorical"
+        },
+        "IsHoliday": {
+          "type": "categorical"
+        },
+        "Store": {
+          "type": "id",
+          "ref": {
+            "table": "stores",
+            "field": "Store"
+          },
+          "subtype": "string"
+        },
+        "Weekly_Sales": {
+          "type": "numerical"
+        }
+      }
+    },
+    "features": {
+      "fields": {
+        "CPI": {
+          "type": "numerical"
+        },
+        "Date": {
+          "type": "datetime",
+          "format": "%Y-%m-%d"
+        },
+        "Fuel_Price": {
+          "type": "numerical"
+        },
+        "IsHoliday": {
+          "type": "categorical"
+        },
+        "MarkDown1": {
+          "type": "numerical"
+        },
+        "MarkDown2": {
+          "type": "numerical"
+        },
+        "MarkDown3": {
+          "type": "numerical"
+        },
+        "MarkDown4": {
+          "type": "numerical"
+        },
+        "MarkDown5": {
+          "type": "numerical"
+        },
+        "Store": {
+          "type": "id",
+          "ref": {
+            "table": "stores",
+            "field": "Store"
+          },
+          "subtype": "string"
+        },
+        "Temperature": {
+          "type": "numerical"
+        },
+        "Unemployment": {
+          "type": "numerical"
+        }
+      }
+    },
+    "stores": {
+      "fields": {
+        "Size": {
+          "type": "numerical"
+        },
+        "Store": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "Type": {
+          "type": "categorical"
+        }
+      },
+      "primary_key": "Store"
+    }
+  }
+}

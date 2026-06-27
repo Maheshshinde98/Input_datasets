@@ -1,0 +1,122 @@
+{
+  "tables": {
+    "atom": {
+      "fields": {
+        "nb_rows_in_bond": {
+          "type": "numerical"
+        },
+        "atom_id": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "nb_rows_in_gmember": {
+          "type": "numerical"
+        },
+        "type": {
+          "type": "categorical"
+        },
+        "molecule_id": {
+          "type": "id",
+          "ref": {
+            "table": "molecule",
+            "field": "molecule_id"
+          },
+          "subtype": "string"
+        }
+      },
+      "primary_key": "atom_id"
+    },
+    "bond": {
+      "fields": {
+        "atom_id": {
+          "type": "id",
+          "ref": {
+            "table": "atom",
+            "field": "atom_id"
+          },
+          "subtype": "string"
+        },
+        "atom_id_atom_id2": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "type": {
+          "type": "numerical"
+        },
+        "atom_id2": {
+          "type": "id",
+          "ref": {
+            "table": "atom",
+            "field": "atom_id"
+          },
+          "subtype": "string"
+        }
+      },
+      "primary_key": "atom_id_atom_id2"
+    },
+    "gmember": {
+      "fields": {
+        "atom_id": {
+          "type": "id",
+          "ref": {
+            "table": "atom",
+            "field": "atom_id"
+          },
+          "subtype": "string"
+        },
+        "atom_id_group_id": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "group_id": {
+          "type": "id",
+          "ref": {
+            "table": "group",
+            "field": "group_id"
+          },
+          "subtype": "string"
+        }
+      },
+      "primary_key": "atom_id_group_id"
+    },
+    "group": {
+      "fields": {
+        "nb_rows_in_gmember": {
+          "type": "numerical"
+        },
+        "type": {
+          "type": "categorical"
+        },
+        "group_id": {
+          "type": "id",
+          "subtype": "string"
+        }
+      },
+      "primary_key": "group_id"
+    },
+    "molecule": {
+      "fields": {
+        "activity": {
+          "type": "numerical"
+        },
+        "add_numerical": {
+          "type": "numerical"
+        },
+        "nb_rows_in_atom": {
+          "type": "numerical"
+        },
+        "mweight": {
+          "type": "numerical"
+        },
+        "logp": {
+          "type": "numerical"
+        },
+        "molecule_id": {
+          "type": "id",
+          "subtype": "string"
+        }
+      },
+      "primary_key": "molecule_id"
+    }
+  }
+}

@@ -1,0 +1,303 @@
+{
+    "tables": {
+        "actors": {
+            "columns": {
+                "sum(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "min(movieid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "min(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "a_gender": {
+                    "sdtype": "categorical"
+                },
+                "nb_rows_in_movies2actors": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "max(movieid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "actorid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "sum(movieid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "a_quality": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "max(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                }
+            },
+            "primary_key": "actorid"
+        },
+        "directors": {
+            "columns": {
+                "d_quality": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "nb_rows_in_movies2directors": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "avg_revenue": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "directorid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                }
+            },
+            "primary_key": "directorid"
+        },
+        "movies": {
+            "columns": {
+                "country": {
+                    "sdtype": "categorical"
+                },
+                "min(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "nb_rows_in_movies2directors": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "min(directorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "max(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "sum(userid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "sum(cast_num)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "year": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "max(directorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "sum(actorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "min(userid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "sum(directorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "nb_rows_in_u2base": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "max(userid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "nb_rows_in_movies2actors": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "max(actorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "movieid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "runningtime": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "min(actorid)": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Float"
+                },
+                "isEnglish": {
+                    "sdtype": "categorical"
+                }
+            },
+            "primary_key": "movieid"
+        },
+        "movies2actors": {
+            "columns": {
+                "movieid_actorid": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "cast_num": {
+                    "sdtype": "categorical"
+                },
+                "actorid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "movieid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                }
+            },
+            "primary_key": "movieid_actorid"
+        },
+        "movies2directors": {
+            "columns": {
+                "directorid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "genre": {
+                    "sdtype": "categorical"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "movieid_directorid": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                },
+                "movieid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                }
+            },
+            "primary_key": "movieid_directorid"
+        },
+        "u2base": {
+            "columns": {
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "movieid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "userid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "rating": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "userid_movieid": {
+                    "sdtype": "id",
+                    "regex_format": "[A-Za-z]{5}"
+                }
+            },
+            "primary_key": "userid_movieid"
+        },
+        "users": {
+            "columns": {
+                "nb_rows_in_u2base": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "age": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "add_numerical": {
+                    "sdtype": "numerical",
+                    "computer_representation": "Int64"
+                },
+                "occupation": {
+                    "sdtype": "categorical"
+                },
+                "userid": {
+                    "sdtype": "id",
+                    "regex_format": "\\d{30}"
+                },
+                "u_gender": {
+                    "sdtype": "categorical"
+                }
+            },
+            "primary_key": "userid"
+        }
+    },
+    "relationships": [
+        {
+            "parent_table_name": "actors",
+            "parent_primary_key": "actorid",
+            "child_table_name": "movies2actors",
+            "child_foreign_key": "actorid"
+        },
+        {
+            "parent_table_name": "movies",
+            "parent_primary_key": "movieid",
+            "child_table_name": "movies2actors",
+            "child_foreign_key": "movieid"
+        },
+        {
+            "parent_table_name": "movies",
+            "parent_primary_key": "movieid",
+            "child_table_name": "movies2directors",
+            "child_foreign_key": "movieid"
+        },
+        {
+            "parent_table_name": "directors",
+            "parent_primary_key": "directorid",
+            "child_table_name": "movies2directors",
+            "child_foreign_key": "directorid"
+        },
+        {
+            "parent_table_name": "movies",
+            "parent_primary_key": "movieid",
+            "child_table_name": "u2base",
+            "child_foreign_key": "movieid"
+        },
+        {
+            "parent_table_name": "users",
+            "parent_primary_key": "userid",
+            "child_table_name": "u2base",
+            "child_foreign_key": "userid"
+        }
+    ],
+    "METADATA_SPEC_VERSION": "MULTI_TABLE_V1"
+}

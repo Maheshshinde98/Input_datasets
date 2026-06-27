@@ -1,0 +1,88 @@
+{
+  "tables": {
+    "sessions": {
+      "fields": {
+        "action": {
+          "type": "categorical"
+        },
+        "action_detail": {
+          "type": "categorical"
+        },
+        "action_type": {
+          "type": "categorical"
+        },
+        "device_type": {
+          "type": "categorical"
+        },
+        "secs_elapsed": {
+          "type": "numerical"
+        },
+        "user_id": {
+          "type": "id",
+          "ref": {
+            "table": "users",
+            "field": "id"
+          },
+          "subtype": "string"
+        }
+      }
+    },
+    "users": {
+      "fields": {
+        "affiliate_channel": {
+          "type": "categorical"
+        },
+        "affiliate_provider": {
+          "type": "categorical"
+        },
+        "age": {
+          "type": "numerical"
+        },
+        "country_destination": {
+          "type": "categorical"
+        },
+        "date_account_created": {
+          "type": "datetime",
+          "format": "%Y-%m-%d"
+        },
+        "date_first_booking": {
+          "type": "datetime",
+          "format": "%Y-%m-%d"
+        },
+        "first_affiliate_tracked": {
+          "type": "categorical"
+        },
+        "first_browser": {
+          "type": "categorical"
+        },
+        "first_device_type": {
+          "type": "categorical"
+        },
+        "gender": {
+          "type": "categorical"
+        },
+        "id": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "language": {
+          "type": "categorical"
+        },
+        "signup_app": {
+          "type": "categorical"
+        },
+        "signup_flow": {
+          "type": "categorical"
+        },
+        "signup_method": {
+          "type": "categorical"
+        },
+        "timestamp_first_active": {
+          "type": "datetime",
+          "format": "%Y-%m-%d %H:%M:%S"
+        }
+      },
+      "primary_key": "id"
+    }
+  }
+}

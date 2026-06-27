@@ -1,0 +1,79 @@
+{
+  "tables": {
+    "store": {
+      "fields": {
+        "CompetitionOpenSinceYear": {
+          "type": "numerical"
+        },
+        "CompetitionOpenSinceMonth": {
+          "type": "numerical"
+        },
+        "CompetitionDistance": {
+          "type": "numerical"
+        },
+        "Promo2": {
+          "type": "categorical"
+        },
+        "Promo2SinceYear": {
+          "type": "numerical"
+        },
+        "Promo2SinceWeek": {
+          "type": "numerical"
+        },
+        "Store": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "StoreType": {
+          "type": "categorical"
+        },
+        "Assortment": {
+          "type": "categorical"
+        },
+        "PromoInterval": {
+          "type": "categorical"
+        }
+      },
+      "primary_key": "Store"
+    },
+    "historical": {
+      "fields": {
+        "Date": {
+          "type": "datetime",
+          "format": "%Y-%m-%d"
+        },
+        "Store": {
+          "type": "id",
+          "ref": {
+            "table": "store",
+            "field": "Store"
+          },
+          "subtype": "string"
+        },
+        "DayOfWeek": {
+          "type": "categorical"
+        },
+        "Promo": {
+          "type": "categorical"
+        },
+        "StateHoliday": {
+          "type": "categorical"
+        },
+        "Id": {
+          "type": "id",
+          "subtype": "string"
+        },
+        "Open": {
+          "type": "categorical"
+        },
+        "SchoolHoliday": {
+          "type": "categorical"
+        },
+        "Customers": {
+          "type": "numerical"
+        }
+      },
+      "primary_key": "Id"
+    }
+  }
+}
